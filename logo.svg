@@ -1,0 +1,65 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Red gradient for triangle -->
+    <linearGradient id="redGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff3333;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#cc0000;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#990000;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Glow effect -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Texture/noise effect -->
+    <filter id="texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="discrete" tableValues="0 .5 1"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  
+  <!-- Background (black) -->
+  <rect width="200" height="200" fill="#000000"/>
+  
+  <!-- Inverted Triangle with red gradient -->
+  <polygon points="100,30 170,160 30,160" fill="url(#redGradient)" filter="url(#glow)" opacity="0.95">
+    <animate attributeName="opacity" values="0.95;0.98;0.95" dur="3s" repeatCount="indefinite"/>
+  </polygon>
+  
+  <!-- Subtle texture overlay on triangle -->
+  <polygon points="100,30 170,160 30,160" fill="url(#redGradient)" opacity="0.1" filter="url(#texture)"/>
+  
+  <!-- Browser Window Icon (white outline) -->
+  <g transform="translate(100, 80)">
+    <!-- Browser window frame -->
+    <rect x="-35" y="-25" width="70" height="50" fill="none" stroke="#ffffff" stroke-width="2.5" rx="3"/>
+    
+    <!-- Window control dots (top left) -->
+    <circle cx="-25" cy="-20" r="3" fill="#ffffff"/>
+    <circle cx="-15" cy="-20" r="3" fill="#ffffff"/>
+    <circle cx="-5" cy="-20" r="3" fill="#ffffff"/>
+    
+    <!-- Code brackets </> inside browser -->
+    <text x="0" y="8" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">
+      &lt;/&gt;
+    </text>
+  </g>
+  
+  <!-- "Abu Hamza" text (bold white) -->
+  <text x="100" y="140" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">
+    Abu Hamza
+  </text>
+  
+  <!-- "Code" text (dark gray) -->
+  <text x="100" y="160" font-family="Arial, sans-serif" font-size="16" fill="#666666" text-anchor="middle">
+    Code
+  </text>
+</svg>
